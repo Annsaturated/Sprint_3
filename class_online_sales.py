@@ -55,7 +55,7 @@ class OnlineSalesRegisterCollector:
             return total_sum
 
 
-    def twenty_percent_tax_calculation(self, twenty_percent_tax):
+    def twenty_percent_tax_calculation(self):
         twenty_percent_tax = []
         total = []
 
@@ -104,37 +104,41 @@ class OnlineSalesRegisterCollector:
         nds = total_sum * 0.1
         return nds
 
+
     def total_tax(self):
         # сумма товаров со ставкой 20% и со ставкой 10%
         total_nds = self.twenty_percent_tax_calculation() + self.ten_percent_tax_calculation()
         return total_nds
 
+
     @staticmethod
     def get_telephone_number(telephone_number):
-        if len(telephone_number) == 10:
-                return f"+7{telephone_number}"
-        if not isinstance(telephone_number, int):
-                raise ValueError("Необходимо ввести цифры")
-        if telephone_number > 10:
-                raise ValueError('Необходимо ввести 10 цифр после "+7"')
-        else:
-            return telephone_number
-  
-@staticmethod
-def get_date_and_time():
-    date_and_time = []
-    now = datetime.datetime.now()
-    date = [
-        ['часы', lambda x: x.hour],
-        ['минуты', lambda x: x.minute],
-        ['день', lambda x: x.day],
-        ['месяц', lambda x: x.month],
-        ['год', lambda x: x.year]
-    ]
+        telephone_str = str(telephone_number)
+    # проверяем, что строка состоит только из цифр
+        if not telephone_str.isdigit():
+            raise ValueError("Необходимо ввести цифры")
+        if len(telephone_str) == 10:
+            return f"+7{telephone_str}"
+        elif len(telephone_str) > 10:
+            raise ValueError('Необходимо ввести 10 цифр после "+7"')
+        
+        
+    #метод добавлен в класс
+    @staticmethod
+    def get_date_and_time():
+        date_and_time = []
+        now = datetime.datetime.now()
+        date = [
+            ['часы', lambda x: x.hour],
+            ['минуты', lambda x: x.minute],
+            ['день', lambda x: x.day],
+            ['месяц', lambda x: x.month],
+            ['год', lambda x: x.year]
+        ]
     
-    for item in date:
-        name = item[0]
-        value = item[1](now)  # вызываем лямбда-функцию с параметром now
-        date_and_time.append(f'{name}: {value}')
+        for item in date:
+            name = item[0]
+            value = item[1](now)  # вызываем лямбда-функцию с параметром now
+            date_and_time.append(f'{name}: {value}')
     
-    return date_and_time
+        return date_and_time
